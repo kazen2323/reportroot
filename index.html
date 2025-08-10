@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Leaf Tobacco — West Hills</title>
+<meta name="description" content="Delivery, pickup, or schedule for later. Open daily 9:00 AM – 11:00 PM."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2310b981' d='M12 2C7 5 4 9 4 13a8 8 0 0 0 16 0c0-4-3-8-8-11z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f8faf9; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb;
+  --primary:#10b981; --primary-600:#059669; --accent:#b45309; --ring:rgba(16,185,129,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial;color:var(--text);background:var(--bg)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+[hidden]{display:none!important}
+.display{font-family:"Playfair Display",serif}
+.container{max-width:1160px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(2,6,23,.06)}
+.btn{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:transform .05s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-600)}
+.btn.small{padding:8px 10px;border-radius:10px}
+.btn.pill{border-radius:999px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input,.field select,.field textarea{padding:12px;border-radius:12px;border:1px solid var(--border);outline:none;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)}
+.muted{color:var(--muted)} .fine{font-size:12px;color:#64748b}
+.section{padding:28px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.divider{height:1px;background:var(--border);margin:12px 0}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:rgba(255,255,255,.9);border-bottom:1px solid var(--border)}
+.header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0}
+.header-left{justify-self:start;display:flex;gap:8px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-center{justify-self:center}
+.brand-mark{height:40px;width:40px;display:grid;place-items:center;color:var(--primary);background:#ecfdf5;border-radius:12px;border:1px solid #ccf2e7}
+.brand-name{font-weight:800}
+.header-right{justify-self:end;display:flex;gap:8px;align-items:center}
+.icon{width:16px;height:16px;margin-right:6px;vertical-align:-2px}
+
+/* Dropdown */
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:110%;min-width:220px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,.10);padding:8px;display:none}
+.menu.open{display:block}
+.menu a{display:block;padding:10px 12px;border-radius:10px}
+.menu a:hover{background:#f8fafc}
+
+/* Hero (no people) */
+.hero{
+  padding:40px 0 20px;
+  background:
+    linear-gradient(180deg,rgba(16,185,129,.06),rgba(16,185,129,0)),
+    url('img/banners/hero-texture.jpg') center/cover no-repeat;
+}
+.hero-shell{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+@media(max-width:980px){.hero-shell{grid-template-columns:1fr}}
+.hero-card{border:1px solid var(--border);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.94))}
+.hero h1{font-size:42px;margin:0 0 6px}
+
+/* Category banners (route to /category/:slug) */
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:980px){.banners{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.banners{grid-template-columns:1fr}}
+.banner{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:transform .15s,box-shadow .2s}
+.banner .img{height:170px;background:#eef2f7;display:grid;place-items:center}
+.banner .img img{width:100%;height:100%;object-fit:cover}
+.banner .label{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid var(--border);padding:8px 12px;border-radius:999px;font-weight:700}
+.banner:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(2,6,23,.08)}
+
+/* Slideshow */
+.slides{position:relative;border-radius:16px;border:1px solid var(--border);overflow:hidden;background:#fff}
+.slide{display:none;grid-template-columns:1fr 1fr;gap:12px;padding:16px;align-items:center}
+@media(max-width:760px){.slide{grid-template-columns:1fr}}
+.slide.active{display:grid}
+.slide .shot{height:240px;border-radius:12px;background:#f8fafc;display:grid;place-items:center;overflow:hidden}
+.slide .shot img{width:100%;height:100%;object-fit:cover}
+.slide h3{margin:0 0 6px}
+.slide .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.slide-nav{position:absolute;inset:auto 12px 12px auto;display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:999px;background:#e5e7eb;border:1px solid #d1d5db}
+.dot.active{background:#10b981;border-color:#10b981}
+
+/* Tabs/panels (order methods) */
+.tablist{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;background:#fff}
+.tab{padding:10px;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer}
+.tab.active{background:#f8fafc;border-color:var(--border)}
+.panel{padding:16px;border:1px solid var(--border);border-radius:14px;background:#fff;margin-top:10px;display:none}
+.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+/* Category view */
+.view-hero{min-height:200px;display:grid;place-items:center;text-align:center;color:#0f172a;background:
+  linear-gradient(0deg,rgba(255,255,255,.85),rgba(255,255,255,.85)),
+  url('img/banners/category-texture.jpg') center/cover no-repeat;border-bottom:1px solid var(--border)}
+.cat-wrap{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:980px){.cat-wrap{grid-template-columns:1fr}}
+.sidebar{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.subcats{display:flex;flex-wrap:wrap;gap:12px}
+.subcat{padding:14px 20px;border:1px solid var(--border);border-radius:999px;background:#fff;min-width:260px;text-align:center;font-weight:600}
+.subcat.active,.subcat:hover{background:#ecfdf5;border-color:#9ae6cf}
+.grid-goods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.grid-goods{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1120px){.grid-goods{grid-template-columns:repeat(4,1fr)}}
+.product{border:1px solid var(--border);background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .2s,transform .1s}
+.product:hover{box-shadow:0 10px 26px rgba(2,6,23,.08);transform:translateY(-2px)}
+.thumb{aspect-ratio:1/1;border-radius:12px;background:#f6f7f8;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.pinfo{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+
+/* Cart drawer + effects */
+.drawer{position:fixed;right:-460px;top:0;height:100vh;width:420px;max-width:92vw;background:#fff;border-left:1px solid var(--border);box-shadow:-6px 0 24px rgba(2,6,23,.08);transition:right .25s;z-index:60;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer-h{padding:14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-items{padding:12px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.drawer-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#fff}
+.toast{position:fixed;right:16px;bottom:16px;background:#0f172a;color:#fff;padding:10px 12px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:65}
+.toast.show{opacity:1;transform:translateY(0)}
+.addpulse{animation:pulse .28s ease}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.fly{position:fixed;left:0;top:0;pointer-events:none;z-index:70;will-change:transform;transition:transform .45s cubic-bezier(.22,.8,.33,1),opacity .45s}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:#64748b}
+
+/* Age gate */
+.age{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.45));z-index:80}
+.age-card{width:min(520px,92vw);background:#fff;border-radius:18px;padding:24px;border:1px solid var(--border);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.age-actions{display:flex;gap:10px;justify-content:center;margin:14px 0}
+</style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div id="age" class="age" hidden>
+  <div class="age-card">
+    <h2 class="display">Are you 21 or older?</h2>
+    <p>You must be of legal age to enter this site.</p>
+    <div class="age-actions">
+      <button id="ageYes" class="btn primary">Yes, I am 21+</button>
+      <button id="ageNo" class="btn">No</button>
+    </div>
+    <p class="fine">Leaf Tobacco • 8376 Topanga Canyon Blvd, West Hills, CA 91304</p>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-h">
+    <strong>Cart</strong>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn small" href="#/">Home</a>
+      <a class="btn small" href="#/checkout">Checkout</a>
+      <button id="closeDrawer" class="btn small" aria-label="Close cart">Close</button>
+    </div>
+  </div>
+  <div id="drawerItems" class="drawer-items"></div>
+  <div class="card" style="margin:12px">
+    <div class="row"><span>Subtotal</span><span id="drawerSubtotal">$0.00</span></div>
+    <a class="btn primary" href="#/checkout" style="width:100%;margin-top:8px">Go to Checkout</a>
+  </div>
+</aside>
+<div id="toast" class="toast" role="status">Added to cart</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Left: Home -->
+      <div class="header-left">
+        <a class="btn small" href="#/">Home</a>
+      </div>
+
+      <!-- Center: Brand -->
+      <a href="#/" class="brand brand-center" aria-label="Leaf Tobacco home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7 5 4 9 4 13a8 8 0 0 0 16 0c0-4-3-8-8-11z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Leaf Tobacco</div>
+          <div class="fine">Vape • Smoke • West Hills</div>
+        </div>
+      </a>
+
+      <!-- Right: actions -->
+      <div class="header-right">
+        <a class="btn small primary pill" href="tel:+18185550199">Call to Order</a>
+
+        <div class="menu-wrap">
+          <button id="menuBtn" class="btn small" aria-haspopup="menu" aria-expanded="false">Menu</button>
+          <div id="menu" class="menu" role="menu" aria-label="Quick menu">
+            <a href="#/category/disposables">Disposables</a>
+            <a href="#/category/cigars_wraps">Cigars & Wraps</a>
+            <a href="#/category/rolling_papers">Rolling Papers</a>
+            <a href="#/category/accessories">Accessories</a>
+            <a href="#/category/hookah">Hookah</a>
+            <a href="#/checkout">Checkout</a>
+          </div>
+        </div>
+
+        <a id="cartBtn" class="btn small pill" href="#/checkout" aria-label="Cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>
+            <path d="M3 3h2l1 5h12l2-4"/><path d="M7 13h10l1-5H6"/>
+          </svg>
+          Cart <span id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view" role="region" aria-label="Home">
+    <div class="hero">
+      <div class="container hero-shell">
+        <div>
+          <h1 class="display">Smooth pulls, fast service.</h1>
+          <p>Delivery, pickup, or schedule for later. Open daily 9:00 AM – 11:00 PM.</p>
+          <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">
+            <a class="btn primary pill" href="#/category/disposables">Shop Disposables</a>
+            <a class="btn pill" href="#/category/cigars_wraps">Shop Cigars & Wraps</a>
+            <a class="btn pill" href="#/category/rolling_papers">Rolling Papers</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="slides" id="slides"><div class="slide-nav" id="dots"></div></div>
+        </div>
+      </div>
+
+      <!-- Category banners -->
+      <div class="container banners">
+        <a class="banner" href="#/category/disposables">
+          <div class="img"><img src="img/banners/disposables.jpg" alt="Disposables"></div>
+          <div class="label">Disposables</div>
+        </a>
+        <a class="banner" href="#/category/cigars_wraps">
+          <div class="img"><img src="img/banners/cigars.jpg" alt="Cigars & Wraps"></div>
+          <div class="label">Cigars & Wraps</div>
+        </a>
+        <a class="banner" href="#/category/rolling_papers">
+          <div class="img"><img src="img/banners/papers.jpg" alt="Rolling Papers & Cones"></div>
+          <div class="label">Rolling Papers & Cones</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Order options -->
+    <section class="section">
+      <div class="container">
+        <h2 class="display" style="margin:0 0 8px">Order Options</h2>
+        <p class="muted">Choose delivery, pickup, or schedule for later.</p>
+
+        <div class="tablist" role="tablist" aria-label="Order Type">
+          <button class="tab active" data-tab="delivery">Delivery</button>
+          <button class="tab" data-tab="pickup">Pickup</button>
+          <button class="tab" data-tab="schedule">Schedule</button>
+        </div>
+
+        <div id="panel-delivery" class="panel active">
+          <div class="grid">
+            <label class="field"><span>First Name</span><input id="dlv-fn"></label>
+            <label class="field"><span>Last Name</span><input id="dlv-ln"></label>
+            <label class="field"><span>Email</span><input id="dlv-email" type="email"></label>
+            <label class="field"><span>Phone</span><input id="dlv-phone" type="tel"></label>
+            <label class="field"><span>Street Address</span><input id="dlv-address" autocomplete="address-line1"></label>
+            <label class="field"><span>City</span><input id="dlv-city" autocomplete="address-level2" value="West Hills"></label>
+            <label class="field"><span>ZIP</span><input id="dlv-zip" inputmode="numeric" autocomplete="postal-code" value="91304"></label>
+            <label class="field"><span>When would you like this delivered?</span><input id="dlv-when" type="datetime-local"></label>
+            <label class="field" style="grid-column:1/-1"><span>Notes</span><textarea id="dlv-notes" rows="2" placeholder="Gate code, preferences…"></textarea></label>
+          </div>
+          <p class="fine">Valid ID required on delivery.</p>
+        </div>
+
+        <div id="panel-pickup" class="panel">
+          <div class="card" style="margin-bottom:10px">
+            <strong>Pickup Location</strong><br>8376 Topanga Canyon Blvd, West Hills, CA 91304
+          </div>
+          <div class="grid">
+            <label class="field"><span>First Name</span><input id="pku-fn"></label>
+            <label class="field"><span>Last Name</span><input id="pku-ln"></label>
+            <label class="field"><span>Email</span><input id="pku-email" type="email"></label>
+            <label class="field"><span>Phone</span><input id="pku-phone" type="tel"></label>
+            <label class="field"><span>When would you like to pick this up?</span><input id="pku-when" type="datetime-local"></label>
+            <label class="field" style="grid-column:1/-1"><span>Notes</span><textarea id="pku-notes" rows="2"></textarea></label>
+          </div>
+          <p class="fine">Bring a valid ID at pickup.</p>
+        </div>
+
+        <div id="panel-schedule" class="panel">
+          <div class="grid">
+            <label class="field"><span>First Name</span><input id="sch-fn"></label>
+            <label class="field"><span>Last Name</span><input id="sch-ln"></label>
+            <label class="field"><span>Email</span><input id="sch-email" type="email"></label>
+            <label class="field"><span>Phone</span><input id="sch-phone" type="tel"></label>
+            <label class="field"><span>Preferred Date & Time</span><input id="sch-when" type="datetime-local"></label>
+            <label class="field" style="grid-column:1/-1"><span>Notes</span><textarea id="sch-notes" rows="2"></textarea></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- CATEGORY VIEW -->
+  <section id="view-category" class="view" role="region" aria-label="Category" hidden>
+    <div class="view-hero">
+      <div class="container">
+        <h1 id="catTitle" class="display" style="margin:14px 0 10px">Category</h1>
+        <p class="muted" id="catSub">Browse products</p>
+      </div>
+    </div>
+
+    <main class="section">
+      <div class="container cat-wrap">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="field"><label>Search</label><input id="q" placeholder="Search name, brand, flavor…"></div>
+            <div class="field"><label>Brand</label><select id="brand"></select></div>
+            <div class="field"><label>Strength</label>
+              <select id="strength"><option value="">Any</option><option>Mild</option><option>Medium</option><option>Full</option></select>
+            </div>
+            <div class="field"><label>Origin</label>
+              <select id="origin"><option value="">Any</option><option>USA</option><option>Dominican Republic</option><option>Nicaragua</option><option>Honduras</option></select>
+            </div>
+            <button id="clear" class="btn">Clear Filters</button>
+          </div>
+          <div class="card">
+            <div class="field"><label>Sub-categories</label></div>
+            <div class="subcats" id="subcats"></div>
+          </div>
+        </aside>
+        <section>
+          <div id="grid" class="grid-goods"></div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- CHECKOUT VIEW -->
+  <section id="view-checkout" class="view" role="region" aria-label="Checkout" hidden>
+    <main class="container" style="padding:24px 0">
+      <div class="card" style="margin-bottom:16px">
+        <a class="btn small" href="#/category/disposables">Continue Shopping</a>
+      </div>
+      <div class="container" style="padding:0">
+        <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:16px">
+          <!-- Form (Netlify) -->
+          <form id="checkoutForm" class="card" name="order" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="order">
+            <input type="hidden" name="items" id="orderItems">
+            <input type="hidden" name="totals" id="orderTotals">
+
+            <h2 class="display" style="margin:0 0 10px">Customer Details</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <label class="field"><span>First Name</span><input name="firstName" id="firstName" required></label>
+              <label class="field"><span>Last Name</span><input name="lastName" id="lastName" required></label>
+              <label class="field"><span>Email</span><input name="email" id="email" type="email" required></label>
+              <label class="field"><span>Phone</span><input name="phone" id="phone" type="tel" required></label>
+            </div>
+
+            <h3 style="margin:16px 0 8px">Fulfillment</h3>
+            <div class="card" style="border-style:dashed;margin-bottom:8px">Choose Delivery, Pickup, or Schedule. We verify ID upon handoff.</div>
+            <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+              <label><input type="radio" name="fulfillment" value="delivery" checked> Delivery</label>
+              <label><input type="radio" name="fulfillment" value="pickup"> Pickup</label>
+              <label><input type="radio" name="fulfillment" value="schedule"> Schedule</label>
+            </div>
+
+            <div id="deliveryFields" style="margin-top:10px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label class="field"><span>Street Address</span><input name="dlvAddress" id="dlvAddress"></label>
+                <label class="field"><span>City</span><input name="dlvCity" id="dlvCity" value="West Hills"></label>
+                <label class="field"><span>ZIP</span><input name="dlvZip" id="dlvZip" inputmode="numeric" value="91304"></label>
+                <label class="field"><span>Preferred Time</span><input name="dlvWhen" id="dlvWhen" type="datetime-local"></label>
+              </div>
+              <label class="field" style="margin-top:8px"><span>Notes</span><textarea name="dlvNotes" id="dlvNotes" rows="2"></textarea></label>
+            </div>
+
+            <div id="pickupFields" style="margin-top:10px" hidden>
+              <div class="card" style="border-style:dashed;margin-bottom:8px">Pickup: 8376 Topanga Canyon Blvd, West Hills, CA 91304</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label class="field"><span>Pickup Time</span><input name="pkuWhen" id="pkuWhen" type="datetime-local"></label>
+                <label class="field"><span>Notes</span><input name="pkuNotes" id="pkuNotes"></label>
+              </div>
+            </div>
+
+            <div id="scheduleFields" style="margin-top:10px" hidden>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <label class="field"><span>Date & Time</span><input name="schWhen" id="schWhen" type="datetime-local"></label>
+                <label class="field"><span>Notes</span><input name="schNotes" id="schNotes"></label>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="submit" class="btn primary">Place Order</button>
+              <button type="button" id="clearCart" class="btn">Clear Cart</button>
+              <a class="btn" href="tel:+18185550199">Call to Order</a>
+            </div>
+            <p class="fine" style="margin-top:8px">Demo checkout — no online payment. You’ll confirm in-store or on delivery.</p>
+          </form>
+
+          <!-- Summary -->
+          <aside class="card">
+            <h2 class="display" style="margin:0 0 10px">Order Summary</h2>
+            <div id="items" class="items" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="total" style="margin-top:10px">
+              <div class="row"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+              <div class="row"><span>Tax (9.5%)</span><span id="sum-tax">$0.00</span></div>
+              <div class="row" id="row-delivery" hidden><span>Delivery</span><span id="sum-delivery">$0.00</span></div>
+              <div class="row" style="font-weight:800;font-size:18px"><span>Total</span><span id="sum-total">$0.00</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- FOOTER (Netlify Forms) -->
+  <footer class="site-footer">
+    <div class="container">
+      <form name="newsletter" method="POST" data-netlify="true" class="card" style="max-width:560px;margin:0 auto 12px">
+        <input type="hidden" name="form-name" value="newsletter">
+        <div class="row" style="gap:8px">
+          <div class="field" style="flex:1">
+            <label class="fine">Join our newsletter</label>
+            <input type="email" name="email" placeholder="you@email.com" required>
+          </div>
+          <button class="btn primary" type="submit">Subscribe</button>
+        </div>
+        <div class="fine" style="margin-top:6px">Configure notifications in Netlify → Forms to forward to pureleafcorp@gmail.com.</div>
+      </form>
+
+      <form name="request" method="POST" data-netlify="true" class="card" style="max-width:560px;margin:0 auto">
+        <input type="hidden" name="form-name" value="request">
+        <div class="field"><label class="fine">Pre-order / Product Request</label><input name="name" placeholder="Your name" required></div>
+        <div class="field"><input name="contact" placeholder="Phone or email" required></div>
+        <div class="field"><textarea name="details" placeholder="What are you looking for?" rows="3" required></textarea></div>
+        <button class="btn" type="submit">Send Request</button>
+      </form>
+
+      <div style="margin-top:12px">© <span id="year"></span> Leaf Tobacco — 8376 Topanga Canyon Blvd, West Hills, CA 91304</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ====== Data (add more later; paths must exist under /img/...) ====== */
+const PRODUCTS = [
+  // DISPOSABLES
+  { id:"gb-blue-razz", category:"disposables", brand:"Geek Bar", name:"Geek Bar Pulse — Blue Razz Ice", price:24.99, img:"img/products/geekbar/pulse-blue-razz-ice.jpg" },
+  { id:"gb-watermelon-ice", category:"disposables", brand:"Geek Bar", name:"Geek Bar Pulse — Watermelon Ice", price:24.99, img:"img/products/geekbar/pulse-watermelon-ice.jpg" },
+  { id:"gb-straw-banana", category:"disposables", brand:"Geek Bar", name:"Geek Bar Pulse — Strawberry Banana", price:24.99, img:"img/products/geekbar/pulse-strawberry-banana.jpg" },
+
+  // CIGARS/WRAPS
+  { id:"bw-sweet-5", category:"cigars_wraps", brand:"Backwoods", name:"Backwoods Sweet Aromatic (5 Pack)", price:6.99, img:"img/products/cigars/backwoods-sweet-5.jpg", strength:"Medium", origin:"USA" },
+  { id:"dutch-wraps", category:"cigars_wraps", brand:"Dutch", name:"Dutch Wraps (2ct) — Select Flavor", price:1.99, img:"img/products/cigars/dutch-masters-mixed.jpg", strength:"Mild", origin:"Dominican Republic" },
+
+  // PAPERS
+  { id:"bm-king", category:"rolling_papers", brand:"Bob Marley", name:"Bob Marley Papers — King Size", price:2.99, img:"img/products/papers/bobmarley-king.jpg" },
+  { id:"bm-114", category:"rolling_papers", brand:"Bob Marley", name:"Bob Marley Papers — 1¼", price:1.99, img:"img/products/papers/bobmarley-114.jpg" },
+
+  // ACCESSORIES
+  { id:"boveda-75", category:"accessories", brand:"Boveda", name:"Boveda 75% RH — 60g", price:6.99, img:"img/products/accessories/boveda-75.jpg" },
+  { id:"boveda-72", category:"accessories", brand:"Boveda", name:"Boveda 72% RH — 60g", price:7.50, img:"img/products/accessories/boveda-72.jpg" },
+];
+const SUBCATS={
+  disposables:["All","Fruit","Ice","Menthol"],
+  cigars_wraps:["All","Backwoods","Dutch","Punch"],
+  rolling_papers:["All","King Size","1¼","Cones"],
+  accessories:["All","Humidity","Fuel","Lighters"],
+  hookah:["All","Charcoal","Burners"]
+};
+
+/* ====== Utilities & State ====== */
+const TAX=0.095, DELIVERY_FEE=4.99;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const fmt=n=>`$${n.toFixed(2)}`;
+const getCart=()=>JSON.parse(localStorage.getItem("leaf_cart")||"{}");
+const setCart=(c)=>localStorage.setItem("leaf_cart",JSON.stringify(c));
+function placeholderSVG(w=72,h=72){return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg width="${w}" height="${h}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#ecfdf5"/><path d="M12 2C7 5 4 9 4 13a8 8 0 0 0 16 0c0-4-3-8-8-11z" fill="#10b981"/></svg>`)}`;}
+
+/* ====== Age Gate ====== */
+function initAge(){
+  const ok=localStorage.getItem("ageVerified21")==="true";
+  if(!ok){
+    $("#age").hidden=false; $("#app").hidden=true;
+    $("#ageYes").onclick=()=>{localStorage.setItem("ageVerified21","true");$("#age").hidden=true;$("#app").hidden=false;};
+    $("#ageNo").onclick=()=>{$("#age .age-card").innerHTML="<h2>Sorry — you must be 21+</h2><p>Please come back when you are of legal age.</p>";};
+  } else { $("#age").hidden=true; $("#app").hidden=false; }
+}
+
+/* ====== Header dropdown ====== */
+function initMenu(){
+  const btn=$("#menuBtn"), menu=$("#menu");
+  btn?.addEventListener('click',()=>{ const open=menu.classList.toggle('open'); btn.setAttribute('aria-expanded',open?'true':'false'); });
+  document.addEventListener('click',(e)=>{ if(!menu.contains(e.target)&&e.target!==btn) menu.classList.remove('open'); });
+}
+
+/* ====== Fly-to-cart ====== */
+function flyToCart(fromEl){
+  const cartBtn=$("#cartBtn"); if(!fromEl||!cartBtn) return;
+  const rect=fromEl.getBoundingClientRect(); const ghost=fromEl.cloneNode(true);
+  ghost.className="fly"; ghost.style.left=rect.left+"px"; ghost.style.top=rect.top+"px"; ghost.style.opacity="0.9";
+  document.body.appendChild(ghost);
+  const target=cartBtn.getBoundingClientRect();
+  requestAnimationFrame(()=>{ ghost.style.transform=`translate(${target.left-rect.left}px,${target.top-rect.top}px) scale(.3)`; ghost.style.opacity="0.2";});
+  setTimeout(()=>ghost.remove(),480);
+}
+
+/* ====== Drawer ====== */
+function openDrawer(){ $("#drawer").classList.add("open"); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); }
+$("#closeDrawer")?.addEventListener("click",closeDrawer);
+function showToast(text="Added to cart"){ const t=$("#toast"); t.textContent=text; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1400); }
+function renderDrawer(){
+  const cart=getCart(); const items=Object.keys(cart); const box=$("#drawerItems"); box.innerHTML=""; let subtotal=0;
+  items.forEach(id=>{
+    const p=PRODUCTS.find(x=>x.id===id); if(!p) return; const q=cart[id]; subtotal+=p.price*q;
+    const row=document.createElement("div"); row.className="drawer-item";
+    row.innerHTML=`<div><div class="title" style="font-weight:600">${p.name}</div><div class="fine">${p.brand||""}</div></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span>${fmt(p.price)}</span>
+      <button class="btn small" data-dec="${p.id}">−</button>
+      <span>${q}</span>
+      <button class="btn small primary" data-inc="${p.id}">+</button>
+    </div>`;
+    box.appendChild(row);
+  });
+  $("#drawerSubtotal").textContent=fmt(subtotal);
+  $("#cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+  box.onclick=(e)=>{const inc=e.target.getAttribute("data-inc"), dec=e.target.getAttribute("data-dec"); if(inc) addToCart(inc,1,e.target); if(dec) addToCart(dec,-1,e.target);};
+}
+
+/* ====== Cart ops ====== */
+function addToCart(id,delta,btnEl){
+  const cart=getCart(); cart[id]=(cart[id]||0)+delta; if(cart[id]<=0) delete cart[id]; setCart(cart);
+  if(btnEl){ btnEl.classList.add("addpulse"); flyToCart(btnEl); setTimeout(()=>btnEl.classList.remove("addpulse"),280); }
+  renderDrawer(); openDrawer(); showToast(delta>0?"Added to cart":"Updated cart");
+}
+
+/* ====== Home slideshow ====== */
+const FEATURED = [
+  {bind:"gb-blue-razz", copy:"Sweet-tart blue razz with icy finish."},
+  {bind:"bw-sweet-5",   copy:"All-natural leaf wrapper."},
+  {bind:"bm-king",      copy:"Unbleached hemp, natural gum."},
+];
+function initSlides(){
+  const wrap=$("#slides"), dots=$("#dots");
+  wrap.innerHTML=""; dots.innerHTML="";
+  FEATURED.forEach((f,i)=>{
+    const p=PRODUCTS.find(x=>x.id===f.bind)); if(!p) return;
+    const slide=document.createElement('div'); slide.className='slide'+(i===0?' active':'');
+    slide.innerHTML=`
+      <div class="shot"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${placeholderSVG(400,240)}'"></div>
+      <div>
+        <h3 class="display">${p.name}</h3>
+        <div class="muted">${f.copy}</div>
+        <div class="actions">
+          <button class="btn primary pill" data-add="${p.id}">Add to Cart — ${fmt(p.price)}</button>
+          <a class="btn pill" href="#/category/${p.category}">View Category</a>
+        </div>
+      </div>`;
+    wrap.appendChild(slide);
+    const dot=document.createElement('button'); dot.className='dot'+(i===0?' active':''); dot.addEventListener('click',()=>showSlide(i)); dots.appendChild(dot);
+  });
+  wrap.addEventListener('click',e=>{ const id=e.target?.dataset?.add; if(id){ addToCart(id,1,e.target); } });
+  let idx=0; setInterval(()=>{ idx=(idx+1)%FEATURED.length; showSlide(idx); }, 5000);
+}
+function showSlide(i){ $$('.slide').forEach((s,k)=>s.classList.toggle('active',k===i)); $$('.dot').forEach((d,k)=>d.classList.toggle('active',k===i)); }
+
+/* ====== Tabs (home order options) ====== */
+function initTabs(){
+  $$(".tab").forEach(b=>{
+    b.onclick=()=>{ $$(".tab").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+      ["delivery","pickup","schedule"].forEach(id=>$("#panel-"+id).classList.remove("active"));
+      $("#panel-"+b.dataset.tab).classList.add("active");
+    };
+  });
+}
+
+/* ====== Category view ====== */
+function brandsFor(cat){ return [...new Set(PRODUCTS.filter(p=>p.category===cat).map(p=>p.brand).filter(Boolean))].sort(); }
+function renderCategory(slug="disposables"){
+  const titles={disposables:"Disposables",cigars_wraps:"Cigars & Wraps",rolling_papers:"Rolling Papers & Cones",accessories:"Accessories",hookah:"Hookah"};
+  $("#catTitle").textContent=titles[slug]||"Category";
+  $("#catSub").textContent="Browse "+(titles[slug]||slug).toLowerCase();
+
+  const brandSel=$("#brand"); brandSel.innerHTML=`<option value="">All Brands</option>`+brandsFor(slug).map(b=>`<option>${b}</option>`).join("");
+  const chips=$("#subcats"); chips.innerHTML=""; (SUBCATS[slug]||["All"]).forEach((c,i)=>{ const el=document.createElement('button'); el.className='subcat'+(i===0?' active':''); el.textContent=c; chips.appendChild(el); });
+
+  const state={q:"",brand:"",strength:"",origin:"",chip:"All"};
+  const grid=$("#grid");
+
+  function filtered(){
+    return PRODUCTS.filter(p=>p.category===slug)
+      .filter(p=>state.brand? p.brand===state.brand : true)
+      .filter(p=>state.strength? (p.strength||"")===state.strength : true)
+      .filter(p=>state.origin? (p.origin||"")===state.origin : true)
+      .filter(p=>state.q? (p.name+p.brand+(p.desc||"")).toLowerCase().includes(state.q.toLowerCase()) : true)
+      .filter(p=>{
+        if(state.chip==="All") return true;
+        if(slug==="cigars_wraps" && state.chip==="Backwoods") return p.brand==="Backwoods";
+        if(slug==="cigars_wraps" && state.chip==="Dutch") return p.brand==="Dutch";
+        if(slug==="rolling_papers" && state.chip==="King Size") return /King/i.test(p.name);
+        if(slug==="rolling_papers" && state.chip==="1¼") return /1¼|1 1\/4|1-1\/4/i.test(p.name);
+        if(slug==="disposables" && state.chip==="Menthol") return /Menthol|Mint/i.test(p.name);
+        if(slug==="disposables" && state.chip==="Ice") return /Ice/i.test(p.name);
+        if(slug==="disposables" && state.chip==="Fruit") return /Mango|Watermelon|Straw|Razz/i.test(p.name);
+        return true;
+      });
+  }
+  function draw(){
+    const list=filtered();
+    grid.innerHTML = list.map(p=>`
+      <div class="product">
+        <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${placeholderSVG()}'"></div>
+        <div class="title" style="font-weight:600">${p.name}</div>
+        <div class="fine">${p.brand||""}</div>
+        <div class="pinfo">
+          <strong>${fmt(p.price)}</strong>
+          <div>
+            <button class="btn small" onclick="addToCart('${p.id}',-1,this)">−</button>
+            <button class="btn small primary" onclick="addToCart('${p.id}',1,this)">Add</button>
+          </div>
+        </div>
+      </div>`).join("") || `<div class="card">No items match your filters.</div>`;
+  }
+  $("#q").oninput=e=>{state.q=e.target.value;draw();};
+  $("#brand").onchange=e=>{state.brand=e.target.value;draw();};
+  $("#strength").onchange=e=>{state.strength=e.target.value;draw();};
+  $("#origin").onchange=e=>{state.origin=e.target.value;draw();};
+  $("#clear").onclick=()=>{state.q="";state.brand="";state.strength="";state.origin="";$("#q").value="";$("#brand").value="";$("#strength").value="";$("#origin").value="";chips.querySelectorAll('.subcat').forEach((c,i)=>c.classList.toggle('active',i===0));state.chip="All";draw();};
+  chips.onclick=(e)=>{ if(e.target.classList.contains('subcat')){ chips.querySelectorAll('.subcat').forEach(c=>c.classList.remove('active')); e.target.classList.add('active'); state.chip=e.target.textContent; draw(); } };
+
+  renderDrawer(); draw();
+}
+
+/* ====== Checkout view ====== */
+function renderCheckout(){
+  const cart=getCart(); const itemsWrap=$("#items"); itemsWrap.innerHTML="";
+  let subtotal=0;
+  Object.keys(cart).forEach(id=>{
+    const p=PRODUCTS.find(x=>x.id===id); if(!p) return; const q=cart[id]; subtotal+=p.price*q;
+    const row=document.createElement("div"); row.className="card";
+    row.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div><div>${p.name}</div><div class="fine">${fmt(p.price)} each</div></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn small" data-dec="${id}">−</button>
+        <span>${q}</span>
+        <button class="btn small" data-inc="${id}">+</button>
+        <button class="btn small" data-rem="${id}">Remove</button>
+      </div>
+    </div>`;
+    itemsWrap.appendChild(row);
+  });
+
+  const tax=subtotal*TAX;
+  const isDelivery=(document.querySelector('input[name="fulfillment"]:checked')?.value==="delivery");
+  $("#sum-subtotal").textContent=fmt(subtotal); $("#sum-tax").textContent=fmt(tax);
+  $("#row-delivery").hidden=!isDelivery || subtotal===0;
+  $("#sum-delivery").textContent=fmt(isDelivery && subtotal>0 ? DELIVERY_FEE : 0);
+  $("#sum-total").textContent=fmt(subtotal+tax+(isDelivery&&subtotal>0?DELIVERY_FEE:0));
+
+  itemsWrap.onclick=(e)=>{
+    const inc=e.target.getAttribute("data-inc"), dec=e.target.getAttribute("data-dec"), rem=e.target.getAttribute("data-rem");
+    if(inc||dec||rem){
+      if(inc){ cart[inc]=(cart[inc]||0)+1; }
+      if(dec){ cart[dec]=Math.max(0,(cart[dec]||0)-1); if(cart[dec]===0) delete cart[dec]; }
+      if(rem){ delete cart[rem]; }
+      setCart(cart); renderCheckout(); renderDrawer();
+    }
+  };
+
+  // Fulfillment toggles
+  $$('input[name="fulfillment"]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      const v=r.value;
+      $("#deliveryFields").hidden = v!=="delivery";
+      $("#pickupFields").hidden   = v!=="pickup";
+      $("#scheduleFields").hidden = v!=="schedule";
+      renderCheckout();
+    });
+  });
+
+  // Clear cart
+  $("#clearCart")?.addEventListener("click",()=>{ localStorage.setItem("leaf_cart","{}"); renderCheckout(); renderDrawer(); });
+}
+
+/* ====== Router ====== */
+function parseRoute(){
+  const hash=location.hash.replace(/^#\/?/,''); // '', 'category/disposables', 'checkout'
+  const parts=hash.split('/').filter(Boolean);
+  return {parts, path:parts.join('/')};
+}
+function showView(id){
+  $$(".view").forEach(v=>v.hidden=true);
+  $(id).hidden=false;
+  window.scrollTo(0,0);
+}
+function renderRoute(){
+  const {parts}=parseRoute();
+  if(parts.length===0){ showView("#view-home"); renderDrawer(); return; }
+  if(parts[0]==="category"){ const slug=parts[1]||"disposables"; showView("#view-category"); renderCategory(slug); return; }
+  if(parts[0]==="checkout"){ showView("#view-checkout"); renderCheckout(); return; }
+  // fallback
+  location.hash="#/"; showView("#view-home");
+}
+
+/* ====== Netlify order form submit ====== */
+document.addEventListener("submit",(e)=>{
+  const form=e.target;
+  if(form.id==="checkoutForm"){
+    // populate hidden fields then let Netlify handle the POST
+    const cart=getCart();
+    const items=Object.keys(cart).map(id=>{ const p=PRODUCTS.find(x=>x.id===id)||{name:id,price:0}; return {id,name:p.name,qty:cart[id],price:p.price}; });
+    const subtotal=items.reduce((s,i)=>s+i.price*i.qty,0), tax=subtotal*TAX;
+    const isDelivery=(document.querySelector('input[name="fulfillment"]:checked')?.value==="delivery");
+    const delivery=isDelivery && subtotal>0 ? DELIVERY_FEE : 0;
+    const totals={subtotal,tax,delivery,total:subtotal+tax+delivery};
+    $("#orderItems").value=JSON.stringify(items);
+    $("#orderTotals").value=JSON.stringify(totals);
+    // cart persists after submission; clear it after a moment if you want:
+    setTimeout(()=>{ localStorage.setItem("leaf_cart","{}"); }, 500);
+  }
+});
+
+/* ====== Init ====== */
+document.addEventListener("DOMContentLoaded",()=>{
+  $("#year").textContent=new Date().getFullYear();
+  initAge();
+  initMenu();
+  initSlides();
+  initTabs();
+  renderDrawer();
+  renderRoute();
+});
+window.addEventListener("hashchange",renderRoute);
+</script>
+</body>
+</html>
